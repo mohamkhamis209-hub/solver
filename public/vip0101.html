@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUREO VIP · لوحة الحل الخاصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("qureo_theme");
+      if (saved === "light") document.documentElement.setAttribute("data-theme", "light");
+    })();
+  </script>
+  <style>
+    .vip-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+    .vip-card {
+      width: 100%;
+      max-width: 500px;
+    }
+    .vip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .pass-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .vip-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      justify-content: center;
+    }
+    .vip-divider {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 20px 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="vip-shell">
+    <!-- Login View -->
+    <section id="vipLoginCard" class="card vip-card">
+      <div class="vip-head">
+        <a href="/" class="brand">
+          <div class="brand-mark">Q</div>
+          <div class="brand-text">
+            <span class="brand-title">حل كيريو VIP</span>
+            <span class="brand-sub">PRIVATE ACCESS · NO QUEUE</span>
+          </div>
+        </a>
+        <button id="themeToggle" class="pill-btn theme-toggle" type="button" aria-label="تبديل المظهر">☾</button>
+      </div>
+
+      <h1 style="margin: 0 0 8px; font-size: 28px; font-weight: 900;">لوحة الحل الخاصة</h1>
+      <p style="margin: 0 0 22px; color: var(--muted); font-size: 14.5px;">
+        مساحة خاصة لإدارة الحلول ومتابعة كل خطوة لحظة بلحظة. ادخل بكلمة سر حسابك وابدأ فورًا.
+      </p>
+
+      <form id="vipLoginForm">
+        <div class="field-group">
+          <label for="vipPassword">كلمة سر حساب VIP</label>
+          <div class="pass-wrap">
+            <button type="button" id="togglePassBtn" class="pill-btn" style="padding: 12px 14px; border-radius: var(--radius-sm);">عرض</button>
+            <input id="vipPassword" type="password" class="input ltr" placeholder="••••••••••••" required />
+          </div>
+        </div>
+        <div id="vipLoginError" style="color: var(--bad); font-size: 13px; margin-bottom: 10px; display: none;"></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">دخول للوحة ←</button>
+      </form>
+
+      <div class="vip-pills">
+        <span class="status-pill">⚡ تشغيل فوري</span>
+        <span class="status-pill">🛡️ خصوصية لكل حساب</span>
+        <span class="status-pill">📡 نشاط مباشر</span>
+      </div>
+
+      <hr class="vip-divider" />
+
+      <div style="text-align: center; font-size: 13.5px; color: var(--muted);">
+        ماعندكش حساب؟ <a href="/#quick" style="color: var(--brand-2); font-weight: 700;">اطلب حساب VIP من هنا</a>
+      </div>
+    </section>
+
+    <!-- Authenticated VIP Dashboard -->
+    <section id="vipDashCard" class="card" style="width: 100%; max-width: 780px;" hidden>
+      <div class="vip-head">
+        <div class="brand">
+          <div class="brand-mark">Q</div>
+          <div class="brand-text">
+            <span class="brand-title">لوحة VIP النشطة</span>
+            <span class="brand-sub" id="vipAccountInfo">QUOTA: 100 STUDENTS</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="vipLogoutBtn" type="button" class="pill-btn">خروج</button>
+        </div>
+      </div>
+
+      <form id="vipBulkForm" style="display: grid; gap: 14px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+          <div class="field-group" style="margin: 0;">
+            <label for="vipSchool">المدرسة</label>
+            <select id="vipSchool" class="input">
+              <option value="gov">حكومي (عربي)</option>
+              <option value="lang">لغات (إنجليزي)</option>
+            </select>
+          </div>
+          <div class="field-group" style="margin: 0;">
+            <label for="vipGrade">الصف</label>
+            <select id="vipGrade" class="input">
+              <option value="1">أولى بكالوريا</option>
+              <option value="2" selected>تانية بكالوريا</option>
+            </select>
+          </div>
+          <div class="field-group" style="margin: 0;">
+            <label for="vipCourse">الكورس</label>
+            <select id="vipCourse" class="input">
+              <option value="js">جافاسكربت</option>
+              <option value="python">بايثون</option>
+              <option value="finance">ثقافة مالية</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin: 0;">
+          <label for="vipAccountsList">حسابات الطلاب (كل سطر: <span class="ltr">code:password</span>)</label>
+          <textarea id="vipAccountsList" class="input ltr" rows="5" placeholder="10023456:pass123&#10;10023457:pass456" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">بدء الحل الجماعي بدون طابور ⚡</button>
+      </form>
+
+      <div id="vipLogBox" class="log-box" style="margin-top: 16px;">
+        <div class="log-item"><span class="time">--:--</span><span>جاهز لتشغيل دفعة الطلاب...</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vip.js"></script>
+</body>
+</html>

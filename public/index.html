@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حل كيريو · QUREO SOLVER — منصة حل كورسات كيريو وتوفاس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("qureo_theme");
+      if (saved === "light") document.documentElement.setAttribute("data-theme", "light");
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="topbar-wrap">
+    <div class="shell topbar">
+      <a href="/" class="brand">
+        <div class="brand-mark">Q</div>
+        <div class="brand-text">
+          <span class="brand-title">حل كيريو</span>
+          <span class="brand-sub">QUREO SOLVER</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل">
+        <a href="#solver">الحل المجاني</a>
+        <a href="#quick">الحل السريع</a>
+        <a href="#features">المميزات</a>
+        <a href="#faq">أسئلة</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="https://t.me/qureosolver" target="_blank" rel="noopener" class="pill-btn">
+          <span class="ltr">Telegram ↗</span>
+        </a>
+        <button id="themeToggle" class="pill-btn theme-toggle" type="button" aria-label="تبديل المظهر">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="kicker">ONE PLATFORM · ALL COURSES</div>
+          <h1>اختارها. حلها. <span>وتقدّم للأمام.</span></h1>
+          <p class="hero-sub">
+            منصة واحدة لحل كل كورسات كيريو (جافاسكربت، بايثون، ثقافة مالية) لطلاب أولى وتانية بكالوريا — حكومي ولغات — بضغطة زر وتقدم مباشر لحظة بلحظة.
+          </p>
+          <div class="hero-ctas">
+            <a href="#solver" class="btn btn-primary">ابدأ الحل المجاني ←</a>
+            <a href="#quick" class="btn btn-secondary">الحل السريع ⚡ من 15 ج</a>
+          </div>
+          <div class="hero-pills">
+            <span class="status-pill"><span class="dot-live"></span> <span id="activeCountText">30 حل نشط</span></span>
+            <span class="status-pill">طابور ذكي</span>
+            <span class="status-pill">تقدم مباشر</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="how-card-head">
+            <h3>إزاي بيشتغل؟</h3>
+            <span class="live-badge"><span class="dot-live"></span> مباشر</span>
+          </div>
+          <div class="stat-tiles">
+            <div class="stat-tile">
+              <strong>4 خطوات</strong>
+              <span>وبس</span>
+            </div>
+            <div class="stat-tile">
+              <strong class="ltr">+42</strong>
+              <span>فصل جافاسكربت</span>
+            </div>
+            <div class="stat-tile">
+              <strong class="ltr">100%</strong>
+              <span>تلقائي</span>
+            </div>
+          </div>
+          <div class="steps-list">
+            <div class="step-row"><span class="step-num">01</span><p>اختار نوع المدرسة والصف والكورس</p></div>
+            <div class="step-row"><span class="step-num">02</span><p>اكتب رقم الموبايل للتأكيد</p></div>
+            <div class="step-row"><span class="step-num">03</span><p>دخل كود الطالب وكلمة المرور</p></div>
+            <div class="step-row"><span class="step-num">04</span><p>تابع الحل المباشر لحظة بلحظة</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tofas Promo Banner -->
+    <section class="shell" style="padding-bottom: 18px;">
+      <div class="promo-banner">
+        <div class="promo-text">
+          <div class="promo-icon">🎯</div>
+          <div>
+            <h3>حل توفاس بـ <span class="strike">70</span> 50 جنيه بس!</h3>
+            <p>خدمة حل اختبار توفاس بشكل سريع ومضمون — اطلبها الآن عبر فودافون كاش.</p>
+          </div>
+        </div>
+        <div class="promo-actions">
+          <button type="button" class="btn btn-gold" data-buy="tofas" data-title="حل توفاس (TOFAAS)" data-price="50">اطلبه الآن ←</button>
+          <a href="https://t.me/qureosolver" target="_blank" rel="noopener" class="btn btn-secondary">فيديو شرح حل توفاس ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fast Solving Section -->
+    <section id="quick" class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="kicker">FAST SOLVING · VODAFONE CASH</div>
+            <h2>الحل السريع بدون انتظار</h2>
+            <p>اختار الباقة المناسبة، حوّل عبر فودافون كاش، وابدأ الحل فورًا بدون طابور.</p>
+          </div>
+        </div>
+
+        <div class="packages-grid">
+          <button type="button" class="pkg-card" data-buy="single" data-title="كورس واحد (JS أو Python)" data-price="15">
+            <div>
+              <h3>كورس واحد</h3>
+              <p>حل كامل لكورس جافاسكربت (أولى أو تانية) أو بايثون فقط.</p>
+            </div>
+            <div class="pkg-foot">
+              <span class="pkg-price">15 جنيه</span>
+              <span class="pkg-cta">اطلب الآن ←</span>
+            </div>
+          </button>
+
+          <button type="button" class="pkg-card" data-buy="finance" data-title="كورس الثقافة المالية كامل" data-price="20">
+            <div>
+              <h3>ثقافة مالية</h3>
+              <p>حل جميع فصول واختبارات الثقافة المالية بالكامل.</p>
+            </div>
+            <div class="pkg-foot">
+              <span class="pkg-price">20 جنيه</span>
+              <span class="pkg-cta">اطلب الآن ←</span>
+            </div>
+          </button>
+
+          <button type="button" class="pkg-card popular" data-buy="grade2_full" data-title="تانية بكالوريا كاملة" data-price="30">
+            <span class="pkg-badge">الأكثر طلبًا</span>
+            <div>
+              <h3>تانية بكالوريا كاملة</h3>
+              <p>جافاسكربت + بايثون + ثقافة مالية — باقة شاملة بأفضل سعر.</p>
+            </div>
+            <div class="pkg-foot">
+              <span class="pkg-price">30 جنيه</span>
+              <span class="pkg-cta">اطلب الآن ←</span>
+            </div>
+          </button>
+
+          <button type="button" class="pkg-card vip-card" data-buy="vip" data-title="حساب VIP خاص (5 - 100 طالب)" data-price="25">
+            <span class="pkg-badge gold">VIP ⚡</span>
+            <div>
+              <h3>حسابات VIP ⚡</h3>
+              <p>لوحة خاصة بدون طابور لحل من 5 حتى 100 طالب دفعة واحدة.</p>
+            </div>
+            <div class="pkg-foot">
+              <span class="pkg-price">25 جنيه وتطلع</span>
+              <span class="pkg-cta">احصل على حساب ←</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Order Tracking Bar -->
+        <div class="track-bar">
+          <button type="button" id="trackToggle" class="track-toggle">
+            <span>معاك كود طلب سريع؟ متابعة من هنا</span>
+            <span class="ltr" style="color: var(--brand-2);">QSXXXXX ⌄</span>
+          </button>
+          <form id="trackForm" class="track-form">
+            <input type="text" id="trackCodeInput" class="input ltr" placeholder="QS10428" style="max-width: 240px;" required />
+            <button type="submit" class="btn btn-primary" style="padding: 10px 18px;">متابعة</button>
+          </form>
+          <div id="trackResult" class="track-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Solver Section -->
+    <section id="solver" class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="kicker">FREE SOLVER</div>
+            <h2>الحل المجاني</h2>
+            <p>ابدأ جلسة حل مجانية بخطوات بسيطة وتابع التقدم مباشرة.</p>
+          </div>
+        </div>
+
+        <div class="solver-grid">
+          <!-- Left: 4-Step Wizard -->
+          <div class="card">
+            <div class="solver-head">
+              <div>
+                <h3>ابدأ حل جديد</h3>
+                <span style="font-size: 12.5px; color: var(--muted);">حل واحد نشط لكل جهاز</span>
+              </div>
+              <button type="button" id="trackSelectorBtn" class="track-chip">
+                <span id="selectedTrackLabel">حكومي · تانية</span> ✎
+              </button>
+            </div>
+
+            <div class="wizard-steps" aria-label="خطوات الحل">
+              <div class="w-step active" data-step="1"></div>
+              <div class="w-step" data-step="2"></div>
+              <div class="w-step" data-step="3"></div>
+              <div class="w-step" data-step="4"></div>
+            </div>
+
+            <!-- Step 1: Course -->
+            <div id="step1" class="wizard-pane">
+              <div class="field-group">
+                <label>1. اختار الكورس</label>
+                <div id="courseGrid" class="course-grid"></div>
+              </div>
+              <div class="wizard-actions" style="justify-content: flex-end;">
+                <button type="button" id="toStep2Btn" class="btn btn-primary">التالي ←</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Mobile -->
+            <div id="step2" class="wizard-pane" hidden>
+              <div class="field-group">
+                <label for="solverPhone">2. رقم الموبايل</label>
+                <input id="solverPhone" type="tel" class="input ltr" placeholder="01012345678" maxlength="11" />
+              </div>
+              <div id="confirmSummary" class="confirm-line"></div>
+              <div class="wizard-actions">
+                <button type="button" id="backTo1Btn" class="btn btn-secondary">رجوع</button>
+                <button type="button" id="toStep3Btn" class="btn btn-primary">التالي ←</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Student Credentials -->
+            <div id="step3" class="wizard-pane" hidden>
+              <div class="field-group">
+                <label for="studentCode">3. كود الطالب (Student Code)</label>
+                <input id="studentCode" type="text" class="input ltr" placeholder="مثال: 123456789" />
+              </div>
+              <div class="field-group">
+                <label for="studentPass">كلمة المرور</label>
+                <input id="studentPass" type="password" class="input ltr" placeholder="••••••••" />
+              </div>
+              <div class="wizard-actions">
+                <button type="button" id="backTo2Btn" class="btn btn-secondary">رجوع</button>
+                <button type="button" id="startSolveBtn" class="btn btn-primary">بدء الحل الآن ⚡</button>
+              </div>
+            </div>
+
+            <!-- Step 4: Active Session Controls -->
+            <div id="step4" class="wizard-pane" hidden>
+              <div class="confirm-line" id="activeJobInfo">جاري تشغيل الجلسة...</div>
+              <div class="wizard-actions">
+                <button type="button" id="stopSolveBtn" class="btn btn-secondary">إيقاف الجلسة</button>
+                <button type="button" id="newSolveBtn" class="btn btn-primary">حل جديد</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Progress -->
+          <div class="card">
+            <div class="solver-head">
+              <h3>التقدم المباشر</h3>
+              <span id="liveStatusPill" class="progress-status">متوقف</span>
+            </div>
+
+            <div class="stat-tiles">
+              <div class="stat-tile">
+                <strong id="doneCount" class="ltr">0</strong>
+                <span>عناصر مكتملة</span>
+              </div>
+              <div class="stat-tile">
+                <strong id="lastChapter" class="ltr">—</strong>
+                <span>آخر فصل</span>
+              </div>
+              <div class="stat-tile">
+                <strong id="jobStateText">متوقف</strong>
+                <span>حالة الحل</span>
+              </div>
+            </div>
+
+            <div class="progress-bar-wrap">
+              <div id="progressBarFill" class="progress-bar-fill"></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; font-weight: 700;">
+              <span>النشاط المباشر</span>
+              <span id="eventsCount" style="color: var(--muted);">0 أحداث</span>
+            </div>
+            <div id="logBox" class="log-box">
+              <div class="log-item"><span class="time">--:--</span><span>في انتظار بدء جلسة حل جديدة...</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="kicker">WHY QUREO SOLVER</div>
+            <h2>ليه تختار حل كيريو؟</h2>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feat-card">
+            <div class="feat-icon">⚡</div>
+            <h3>تشغيل فوري للمدفوع</h3>
+            <p>أول ما يتأكد التحويل يبدأ الحل مباشرة بدون انتظار دورك في الطابور.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">🛡️</div>
+            <h3>خصوصية لكل جلسة</h3>
+            <p>بياناتك بتشتغل في جلسة معزولة ومؤمنة، وبتتمسح تلقائيًا بعد الانتهاء.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">📡</div>
+            <h3>تقدم لحظة بلحظة</h3>
+            <p>شوف كل فصل ودرس بيتحل قدامك مباشرة مع سجل نشاط فوري.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon">💳</div>
+            <h3>دفع فودافون كاش</h3>
+            <p>خطوات دفع بسيطة وسريعة عبر فودافون كاش مع متابعة بكود الطلب.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="kicker">FAQ</div>
+            <h2>أسئلة سريعة</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q">كم يستغرق الطابور في الحل المجاني؟ <span>+</span></button>
+            <div class="faq-a">المدة بتعتمد على عدد الطلبات النشطة في الوقت الحالي. لو مستعجل تقدر تستخدم الحل السريع للبدء الفوري بدون طابور.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">كيف يتم تأكيد الدفع عبر فودافون كاش؟ <span>+</span></button>
+            <div class="faq-a">بعد التحويل وإدخال رقم الموبايل المحوّل منه بيتم مراجعة الطلب وتفعيله تلقائيًا، وفي حالة أي تأخير بيتم التأكيد بحد أقصى خلال 45 دقيقة.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">هل لازم أسيب الصفحة مفتوحة أثناء الحل؟ <span>+</span></button>
+            <div class="faq-a">لا، الحل شغال على السيرفر بالكامل، وتقدر تقفل الصفحة وترجع تتابع تقدمك أو تستعلم بكود الطلب في أي وقت.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">إيه الفرق بين حساب حكومي (عربي) ولغات (إنجليزي)؟ <span>+</span></button>
+            <div class="faq-a">اختار "حكومي" لو حسابك على كيريو بالواجهة العربية، و"لغات" لو حسابك بالواجهة الإنجليزية علشان النظام يطابق الأسئلة صح.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="shell footer-row">
+      <div class="brand">
+        <div class="brand-mark">Q</div>
+        <div class="brand-text">
+          <span class="brand-title">حل كيريو</span>
+          <span style="font-size: 12.5px; color: var(--muted);">انتظار أقل. تعلم أكتر.</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#solver">الحل المجاني</a>
+        <a href="#quick">الحل السريع</a>
+        <a href="/vip0101">VIP</a>
+        <a href="https://t.me/qureosolver" target="_blank" rel="noopener" class="ltr">Telegram ↗</a>
+      </div>
+
+      <span class="ltr" style="font-size: 12.5px; color: var(--faint);">QUREO SOLVER · v3</span>
+    </div>
+  </footer>
+
+  <!-- Floating Tofas Pill -->
+  <button type="button" id="floatingTofas" class="floating-tofas" data-buy="tofas" data-title="حل توفاس (TOFAAS)" data-price="50">
+    🎯 حل توفاس بـ <span class="strike">70</span> 50 جنيه
+  </button>
+
+  <!-- Modal 1: Telegram Gate -->
+  <div id="telegramModal" class="modal-backdrop">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="telegramModal">✕</button>
+      <div class="kicker">STEP 01</div>
+      <h3>خطوة واحدة سريعة</h3>
+      <p>تابع كل جديد وتحديثات السيرفر وتنبيهات الحل المجاني على قناة تيليجرام.</p>
+      <div style="display: grid; gap: 10px;">
+        <a href="https://t.me/qureosolver" target="_blank" rel="noopener" class="btn btn-primary">فتح تيليجرام ↗</a>
+        <button type="button" id="telegramJoinedBtn" class="btn btn-secondary">انضمت — متابعة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Onboarding (School Type + Grade) -->
+  <div id="onboardingModal" class="modal-backdrop">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="onboardingModal">✕</button>
+      <div class="kicker">PROFILE SETUP</div>
+      <h3>اختار نظام دراستك</h3>
+      <p>حدد نوع المدرسة والصف علشان نجهز لك الكورسات المتاحة لحسابك.</p>
+
+      <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px;">نوع المدرسة</div>
+      <div class="choice-grid" id="schoolChoices">
+        <button type="button" class="choice-btn active" data-school="gov">
+          <strong>AR حكومي</strong>
+          <span>واجهة كيريو عربي</span>
+        </button>
+        <button type="button" class="choice-btn" data-school="lang">
+          <strong>EN لغات</strong>
+          <span>واجهة كيريو إنجليزي</span>
+        </button>
+      </div>
+
+      <div style="font-size: 13px; font-weight: 700; margin-bottom: 8px;">الصف الدراسي</div>
+      <div class="choice-grid" id="gradeChoices">
+        <button type="button" class="choice-btn" data-grade="1">
+          <strong>أولى بكالوريا</strong>
+          <span>جافاسكربت (42 فصل)</span>
+        </button>
+        <button type="button" class="choice-btn active" data-grade="2">
+          <strong>تانية بكالوريا</strong>
+          <span>JS + Python + مالية</span>
+        </button>
+      </div>
+
+      <button type="button" id="saveOnboardingBtn" class="btn btn-primary" style="width: 100%;">حفظ والمتابعة ←</button>
+    </div>
+  </div>
+
+  <!-- Modal 3: Vodafone Cash Checkout -->
+  <div id="checkoutModal" class="modal-backdrop">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="checkoutModal">✕</button>
+      <div class="kicker">VODAFONE CASH</div>
+      <h3 id="checkoutTitle">الحل السريع</h3>
+      <p id="checkoutSubtitle">حوّل المبلغ على رقم فودافون كاش التالي ثم أدخل رقمك.</p>
+
+      <div class="wallet-box">
+        <div>
+          <div style="font-size: 11.5px; color: var(--muted);">رقم التحويل (فودافون كاش)</div>
+          <div class="wallet-num">01033459821</div>
+        </div>
+        <button type="button" id="copyWalletBtn" class="pill-btn">نسخ 📋</button>
+      </div>
+
+      <form id="checkoutForm">
+        <div class="field-group">
+          <label for="senderPhone">رقم فودافون اللي هتحوّل منه</label>
+          <input id="senderPhone" type="tel" class="input ltr" placeholder="010xxxxxxxx" maxlength="11" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">حوّلت — إنشاء الطلب →</button>
+      </form>
+
+      <div id="checkoutFeedback" style="margin-top: 12px; font-size: 13.5px; display: none;"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "qureo-solver-clone",
+  "version": "3.0.0",
+  "description": "QUREO SOLVER web platform & VIP dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
